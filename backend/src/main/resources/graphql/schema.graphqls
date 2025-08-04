@@ -1,0 +1,57 @@
+type Query {
+    tasks: [Task!]!
+    task(id: ID!): Task
+    tasksByStatus(status: String!): [Task!]!
+}
+
+type Mutation {
+    createTask(input: TaskInput!): Task!
+    updateTask(id: ID!, input: TaskInput!): Task!
+    deleteTask(id: ID!): Boolean!
+}
+
+type Task {
+    id: ID!
+    title: String!
+    description: String
+    status: TaskStatus!
+    priority: TaskPriority!
+    dueDate: String
+    createdAt: String!
+    updatedAt: String
+    completedAt: String
+    assignedTo: User!
+}
+
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    role: UserRole!
+    createdAt: String!
+}
+
+input TaskInput {
+    title: String!
+    description: String
+    priority: String!
+}
+
+enum TaskStatus {
+    PENDING
+    IN_PROGRESS
+    COMPLETED
+    CANCELLED
+}
+
+enum TaskPriority {
+    LOW
+    MEDIUM
+    HIGH
+    URGENT
+}
+
+enum UserRole {
+    USER
+    ADMIN
+}
